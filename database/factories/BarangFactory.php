@@ -11,8 +11,8 @@ class BarangFactory extends Factory
 {
     public function definition(): array
     {
-        return [
-            'kategori_id' => fake()->numberBetween(1, 3),
+         return [
+            'kategori_id' => Kategori::inRandomOrder()->value('id'),
             'kode_barang' => fake()->unique()->numerify('BRG-#####'),
             'nama_barang' => fake()->words(2, true),
             'tahun_pengadaan' => fake()->numberBetween(2000, 2025),
