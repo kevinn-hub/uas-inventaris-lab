@@ -10,9 +10,21 @@ class KategoriSeeder extends Seeder
     public function run(): void
     {
         DB::table('kategori')->insert([
-            ['nama_kategori' => 'Komputer'],
-            ['nama_kategori' => 'Jaringan'],
-            ['nama_kategori' => 'Multimedia'],
+            [
+                'nama_kategori' => 'Komputer',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nama_kategori' => 'Jaringan',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'nama_kategori' => 'Multimedia',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
         ]);
     }
 }
