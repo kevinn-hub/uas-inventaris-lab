@@ -2,22 +2,30 @@
 
 namespace Database\Factories;
 
+use App\Models\Barang;
+use App\Models\Kategori;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
-/**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Barang>
- */
 class BarangFactory extends Factory
 {
+    protected $model = Barang::class;
+
     public function definition(): array
     {
-         return [
-            'kategori_id' => Kategori::inRandomOrder()->value('id'),
-            'kode_barang' => fake()->unique()->numerify('BRG-#####'),
-            'nama_barang' => fake()->words(2, true),
-            'tahun_pengadaan' => fake()->numberBetween(2000, 2025),
-            'jumlah' => fake()->numberBetween(0, 50),
-            'lokasi' => fake()->sentence(3),
+        return [
+            'kategori_id' => Kategori::inRandomOrder()->first()->id,
+            'kode_barang' => $this->faker->unique()->numerify('BRG-#####'),
+            'nama_barang' => $this->faker->words(3, true),
+            'tahun_pengadaan' => $this->faker->numberBetween(2000, 2025),
+            'jumlah' => $this->faker->numberBetween(0, 50),
+            'lokasi' => $this->faker->optional()->randomElement([
+                'Laboratorium Komputer',
+                'Ruang Server',
+                'Ruang Jaringan',
+                'Ruang Multimedia',
+                'Gudang Inventaris',
+                'Ruang Praktikum',
+            ]),
         ];
     }
 }
